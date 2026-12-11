@@ -1,0 +1,36 @@
+
+\begin{table}[htbp]
+   \caption{\label{tab:main} Regression of finishing position on grid position (models m0--m4)}
+   \centering
+   \begin{tabular}{lccccc}
+      \tabularnewline \midrule \midrule
+      Dependent Variable: & \multicolumn{5}{c}{Finishing position}\\
+                           & Naive          & + Quali        & + Circuit FE   & + Car FE (main) & + IPW \\   
+      Model:               & (1)            & (2)            & (3)            & (4)             & (5)\\  
+      \midrule
+      \emph{Variables}\\
+      Constant             & 2.236$^{***}$  & 2.046$^{***}$  &                &                 &   \\   
+                           & (0.1016)       & (0.0994)       &                &                 &   \\   
+      Grid position        & 0.6417$^{***}$ & 0.1076$^{**}$  & 0.1064$^{**}$  & 0.1472$^{***}$  & 0.1473$^{***}$\\   
+                           & (0.0130)       & (0.0468)       & (0.0470)       & (0.0352)        & (0.0353)\\   
+      Qualifying position  &                & 0.5522$^{***}$ & 0.5544$^{***}$ & 0.1638$^{***}$  & 0.1622$^{***}$\\   
+                           &                & (0.0476)       & (0.0476)       & (0.0448)        & (0.0449)\\   
+      \midrule
+      \emph{Fixed-effects}\\
+      Circuit              &                &                & Yes            & Yes             & Yes\\  
+      Constructor x season &                &                &                & Yes             & Yes\\  
+      \midrule
+      \emph{Fit statistics}\\
+      Observations         & 2,270          & 2,270          & 2,270          & 2,270           & 2,270\\  
+      R$^2$                & 0.59364        & 0.62281        & 0.63298        & 0.73841         & 0.73184\\  
+      Within R$^2$         &                &                & 0.62910        & 0.13928         & 0.14047\\  
+      \midrule \midrule
+      \multicolumn{6}{l}{\emph{Clustered (race\_id) standard-errors in parentheses}}\\
+      \multicolumn{6}{l}{\emph{Signif. Codes: ***: 0.01, **: 0.05, *: 0.1}}\\
+   \end{tabular}
+   
+   \par \raggedright 
+   Standard errors clustered by race in parentheses. m4 uses IPW weights for DNFs.
+\end{table}
+
+
